@@ -1,0 +1,440 @@
+{% extends "base.html" %}
+
+{% block title %}Refund & Cancellation Policy - AWS Student Community Day{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+    <!-- Header -->
+    <div class="mb-12 animate-fadeInUp">
+        <h1 class="text-4xl md:text-5xl font-black text-aws-squid dark:text-white mb-4">Refund & Cancellation Policy</h1>
+        <p class="text-lg text-gray-600 dark:text-gray-400">AWS Student Community Day Jalandhar</p>
+        <p class="text-sm text-gray-500 dark:text-gray-500 mt-2">Last updated: January 2026</p>
+    </div>
+
+    <!-- Quick Overview -->
+    <div class="mb-12 animate-fadeInUp stagger-1">
+        <div class="bg-gradient-to-r from-aws-squid to-blue-900 dark:from-slate-800 dark:to-slate-900 rounded-2xl p-8 text-white border border-aws-squid/50 dark:border-slate-700">
+            <h2 class="text-2xl font-black mb-4">Quick Overview</h2>
+            <p class="text-blue-100 dark:text-gray-300 mb-6">
+                We understand that plans change. Our refund policy is designed to be fair to both attendees and organizers while ensuring the event's success.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-white/10 backdrop-blur rounded-lg p-4">
+                    <div class="text-3xl mb-2">✓</div>
+                    <p class="font-bold mb-1">Full Refund</p>
+                    <p class="text-sm text-blue-100 dark:text-gray-300">14+ days before event</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur rounded-lg p-4">
+                    <div class="text-3xl mb-2">½</div>
+                    <p class="font-bold mb-1">Partial Refund</p>
+                    <p class="text-sm text-blue-100 dark:text-gray-300">7-13 days before event</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur rounded-lg p-4">
+                    <div class="text-3xl mb-2">✕</div>
+                    <p class="font-bold mb-1">No Refund</p>
+                    <p class="text-sm text-blue-100 dark:text-gray-300">Within 7 days of event</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Content Sections -->
+    <div class="space-y-10">
+        <!-- Section 1: Refund Timeline -->
+        <section class="animate-fadeInUp stagger-2">
+            <h2 class="text-2xl font-black text-aws-squid dark:text-white mb-6">1. Refund Timeline & Percentage</h2>
+            
+            <!-- Timeline Visual -->
+            <div class="space-y-6">
+                <!-- 100% Refund -->
+                <div class="bg-white dark:bg-slate-800 rounded-xl border-2 border-emerald-500 p-6 hover:shadow-lg transition-all duration-300">
+                    <div class="flex items-start space-x-4">
+                        <div class="flex-shrink-0">
+                            <div class="h-16 w-16 rounded-full bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center">
+                                <span class="text-3xl">💯</span>
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-xl font-bold text-aws-squid dark:text-white mb-2">100% Full Refund</h3>
+                            <p class="text-gray-600 dark:text-gray-400 mb-3">
+                                Cancellations made <span class="font-bold text-emerald-600 dark:text-emerald-400">14 days or more</span> before the event date
+                            </p>
+                            <div class="flex items-center space-x-2 text-sm">
+                                <span class="px-3 py-1 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 rounded-full font-bold">Full Amount Returned</span>
+                                <span class="text-gray-500 dark:text-gray-500">•</span>
+                                <span class="text-gray-600 dark:text-gray-400">Processed within 7-10 business days</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 50% Refund -->
+                <div class="bg-white dark:bg-slate-800 rounded-xl border-2 border-aws-orange p-6 hover:shadow-lg transition-all duration-300">
+                    <div class="flex items-start space-x-4">
+                        <div class="flex-shrink-0">
+                            <div class="h-16 w-16 rounded-full bg-orange-100 dark:bg-orange-900/30 flex items-center justify-center">
+                                <span class="text-3xl">½</span>
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-xl font-bold text-aws-squid dark:text-white mb-2">50% Partial Refund</h3>
+                            <p class="text-gray-600 dark:text-gray-400 mb-3">
+                                Cancellations made <span class="font-bold text-aws-orange">between 7-13 days</span> before the event date
+                            </p>
+                            <div class="flex items-center space-x-2 text-sm">
+                                <span class="px-3 py-1 bg-orange-100 dark:bg-orange-900/30 text-aws-orange rounded-full font-bold">50% Amount Returned</span>
+                                <span class="text-gray-500 dark:text-gray-500">•</span>
+                                <span class="text-gray-600 dark:text-gray-400">Processed within 7-10 business days</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- No Refund -->
+                <div class="bg-white dark:bg-slate-800 rounded-xl border-2 border-red-500 p-6 hover:shadow-lg transition-all duration-300">
+                    <div class="flex items-start space-x-4">
+                        <div class="flex-shrink-0">
+                            <div class="h-16 w-16 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center">
+                                <span class="text-3xl">🚫</span>
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-xl font-bold text-aws-squid dark:text-white mb-2">No Refund</h3>
+                            <p class="text-gray-600 dark:text-gray-400 mb-3">
+                                Cancellations made <span class="font-bold text-red-600 dark:text-red-400">within 7 days</span> before the event date or after the event has started
+                            </p>
+                            <div class="flex items-center space-x-2 text-sm">
+                                <span class="px-3 py-1 bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 rounded-full font-bold">Non-Refundable</span>
+                                <span class="text-gray-500 dark:text-gray-500">•</span>
+                                <span class="text-gray-600 dark:text-gray-400">Ticket can be transferred once</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: How to Request Cancellation -->
+        <section class="animate-fadeInUp stagger-2">
+            <h2 class="text-2xl font-black text-aws-squid dark:text-white mb-6">2. How to Request a Cancellation</h2>
+            
+            <div class="bg-blue-50 dark:bg-slate-800 rounded-xl border border-blue-200 dark:border-slate-700 p-6 mb-6">
+                <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+                    To cancel your registration and request a refund, follow these steps:
+                </p>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Step 1 -->
+                <div class="flex items-start space-x-4">
+                    <div class="flex-shrink-0">
+                        <div class="h-10 w-10 rounded-full bg-aws-orange text-white flex items-center justify-center font-bold">1</div>
+                    </div>
+                    <div class="flex-1 bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-slate-700 p-4">
+                        <h4 class="font-bold text-aws-squid dark:text-white mb-1">Login to Your Account</h4>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">Access your dashboard using your registered email and password</p>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="flex items-start space-x-4">
+                    <div class="flex-shrink-0">
+                        <div class="h-10 w-10 rounded-full bg-aws-orange text-white flex items-center justify-center font-bold">2</div>
+                    </div>
+                    <div class="flex-1 bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-slate-700 p-4">
+                        <h4 class="font-bold text-aws-squid dark:text-white mb-1">Navigate to Tickets</h4>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">Go to "My Tickets" section in your dashboard</p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="flex items-start space-x-4">
+                    <div class="flex-shrink-0">
+                        <div class="h-10 w-10 rounded-full bg-aws-orange text-white flex items-center justify-center font-bold">3</div>
+                    </div>
+                    <div class="flex-1 bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-slate-700 p-4">
+                        <h4 class="font-bold text-aws-squid dark:text-white mb-1">Request Cancellation</h4>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">Click "Cancel Ticket" and provide a brief reason</p>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="flex items-start space-x-4">
+                    <div class="flex-shrink-0">
+                        <div class="h-10 w-10 rounded-full bg-aws-orange text-white flex items-center justify-center font-bold">4</div>
+                    </div>
+                    <div class="flex-1 bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-slate-700 p-4">
+                        <h4 class="font-bold text-aws-squid dark:text-white mb-1">Confirmation Email</h4>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">You'll receive an email confirming your cancellation request</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 p-4 bg-yellow-50 dark:bg-slate-800 rounded-lg border border-yellow-200 dark:border-yellow-900/30">
+                <div class="flex items-start space-x-3">
+                    <span class="text-2xl">⚠️</span>
+                    <div>
+                        <p class="font-bold text-aws-squid dark:text-white mb-1">Important Note</p>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">
+                            Alternatively, you can email your cancellation request directly to <span class="font-bold text-aws-orange">scd@awslpu.in</span> with your Registration ID and reason for cancellation.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Refund Processing -->
+        <section class="animate-fadeInUp stagger-3">
+            <h2 class="text-2xl font-black text-aws-squid dark:text-white mb-6">3. Refund Processing Details</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Processing Time -->
+                <div class="bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 p-6">
+                    <div class="text-3xl mb-3">⏱️</div>
+                    <h4 class="font-bold text-aws-squid dark:text-white mb-2">Processing Time</h4>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">
+                        Refunds are processed within <span class="font-bold text-aws-orange">7-10 business days</span> from the date of approval. Bank processing may take an additional 3-5 business days.
+                    </p>
+                </div>
+
+                <!-- Refund Method -->
+                <div class="bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 p-6">
+                    <div class="text-3xl mb-3">💳</div>
+                    <h4 class="font-bold text-aws-squid dark:text-white mb-2">Refund Method</h4>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">
+                        Refunds will be credited to the <span class="font-bold">original payment method</span> used during ticket purchase (credit card, debit card, UPI, etc.).
+                    </p>
+                </div>
+
+                <!-- Processing Fees -->
+                <div class="bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 p-6">
+                    <div class="text-3xl mb-3">💰</div>
+                    <h4 class="font-bold text-aws-squid dark:text-white mb-2">Transaction Fees</h4>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">
+                        Payment gateway transaction fees (2-3%) are <span class="font-bold text-red-600 dark:text-red-400">non-refundable</span>. The refund amount will be net of these charges.
+                    </p>
+                </div>
+
+                <!-- Confirmation -->
+                <div class="bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 p-6">
+                    <div class="text-3xl mb-3">✉️</div>
+                    <h4 class="font-bold text-aws-squid dark:text-white mb-2">Email Confirmation</h4>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">
+                        You'll receive email notifications at each stage: cancellation request, approval, and refund processed.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Ticket Transfer -->
+        <section class="animate-fadeInUp stagger-3">
+            <h2 class="text-2xl font-black text-aws-squid dark:text-white mb-6">4. Ticket Transfer Policy</h2>
+            
+            <div class="bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 p-6">
+                <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
+                    If you cannot attend the event but your cancellation falls within the no-refund period, you have the option to <span class="font-bold text-aws-orange">transfer your ticket</span> to another person.
+                </p>
+                
+                <h4 class="font-bold text-aws-squid dark:text-white mb-3">Transfer Guidelines:</h4>
+                <ul class="space-y-2 text-gray-600 dark:text-gray-400">
+                    <li class="flex items-start space-x-2">
+                        <span class="text-aws-orange mt-1">✓</span>
+                        <span>Tickets can be transferred <span class="font-bold">once only</span></span>
+                    </li>
+                    <li class="flex items-start space-x-2">
+                        <span class="text-aws-orange mt-1">✓</span>
+                        <span>Transfer must be completed at least <span class="font-bold">48 hours before</span> the event</span>
+                    </li>
+                    <li class="flex items-start space-x-2">
+                        <span class="text-aws-orange mt-1">✓</span>
+                        <span>New attendee must provide complete registration information</span>
+                    </li>
+                    <li class="flex items-start space-x-2">
+                        <span class="text-aws-orange mt-1">✓</span>
+                        <span>Transfer requests via email to <span class="font-bold">scd@awslpu.in</span></span>
+                    </li>
+                    <li class="flex items-start space-x-2">
+                        <span class="text-aws-orange mt-1">✓</span>
+                        <span>No transfer fee applicable</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Section 5: Event Cancellation by Organizers -->
+        <section class="animate-fadeInUp stagger-4">
+            <h2 class="text-2xl font-black text-aws-squid dark:text-white mb-6">5. Event Cancellation by Organizers</h2>
+            
+            <div class="bg-red-50 dark:bg-slate-800 rounded-xl border border-red-200 dark:border-red-900/30 p-6">
+                <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
+                    In the unlikely event that AWS Student Community Day Jalandhar is cancelled, postponed, or significantly modified by the organizers:
+                </p>
+                
+                <div class="space-y-3">
+                    <div class="flex items-start space-x-3">
+                        <span class="text-2xl">💯</span>
+                        <div>
+                            <p class="font-bold text-aws-squid dark:text-white">Full Refund Guarantee</p>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">All registered attendees will receive a 100% refund including transaction fees</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <span class="text-2xl">📧</span>
+                        <div>
+                            <p class="font-bold text-aws-squid dark:text-white">Immediate Notification</p>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">Email and SMS notifications sent to all registered attendees</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <span class="text-2xl">📅</span>
+                        <div>
+                            <p class="font-bold text-aws-squid dark:text-white">Rescheduling Option</p>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">If event is rescheduled, your ticket remains valid for the new date (refund available if you can't attend)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Non-Refundable Items -->
+        <section class="animate-fadeInUp stagger-4">
+            <h2 class="text-2xl font-black text-aws-squid dark:text-white mb-6">6. Non-Refundable Items</h2>
+            
+            <div class="bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 p-6">
+                <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
+                    The following items/services are non-refundable under any circumstances:
+                </p>
+                
+                <ul class="space-y-2 text-gray-600 dark:text-gray-400">
+                    <li class="flex items-start space-x-2">
+                        <span class="text-red-600 dark:text-red-400 mt-1">✕</span>
+                        <span>Payment gateway transaction fees (typically 2-3% of ticket price)</span>
+                    </li>
+                    <li class="flex items-start space-x-2">
+                        <span class="text-red-600 dark:text-red-400 mt-1">✕</span>
+                        <span>Add-on merchandise or swag already shipped</span>
+                    </li>
+                    <li class="flex items-start space-x-2">
+                        <span class="text-red-600 dark:text-red-400 mt-1">✕</span>
+                        <span>Workshops or special sessions already attended</span>
+                    </li>
+                    <li class="flex items-start space-x-2">
+                        <span class="text-red-600 dark:text-red-400 mt-1">✕</span>
+                        <span>Promotional discounts or coupon values (discount cannot be refunded as cash)</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Section 7: Special Circumstances -->
+        <section class="animate-fadeInUp stagger-5">
+            <h2 class="text-2xl font-black text-aws-squid dark:text-white mb-6">7. Special Circumstances</h2>
+            
+            <div class="bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 p-6">
+                <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
+                    We understand that emergencies happen. In case of:
+                </p>
+                
+                <div class="space-y-4">
+                    <div>
+                        <h4 class="font-bold text-aws-squid dark:text-white mb-2">🏥 Medical Emergencies</h4>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">
+                            If you cannot attend due to a medical emergency, please contact us at <span class="font-bold text-aws-orange">scd@awslpu.in</span> with supporting documentation. We will review on a case-by-case basis.
+                        </p>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold text-aws-squid dark:text-white mb-2">🌍 Travel Restrictions</h4>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">
+                            Government-imposed travel restrictions or visa issues may be considered for partial refunds with proper documentation.
+                        </p>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold text-aws-squid dark:text-white mb-2">👥 Group Bookings</h4>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">
+                            For group bookings (5+ tickets), custom cancellation terms may apply. Contact us for details.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 8: Contact Information -->
+        <section class="animate-fadeInUp stagger-5">
+            <h2 class="text-2xl font-black text-aws-squid dark:text-white mb-6">8. Contact & Support</h2>
+            
+            <div class="bg-blue-50 dark:bg-slate-800 rounded-xl border border-blue-200 dark:border-slate-700 p-8">
+                <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-6">
+                    For any questions about refunds, cancellations, or special requests:
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">Email Support</p>
+                        <p class="text-xl font-bold text-aws-orange">scd@awslpu.in</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">Response Time</p>
+                        <p class="text-xl font-bold text-aws-squid dark:text-white">24-48 hours</p>
+                    </div>
+                </div>
+                
+                <div class="mt-6 pt-6 border-t border-blue-200 dark:border-slate-700">
+                    <p class="text-sm text-gray-600 dark:text-gray-400">
+                        <span class="font-bold">Business Hours:</span> Monday - Friday, 9:00 AM - 6:00 PM IST<br>
+                        <span class="font-bold">Location:</span> Lovely Professional University, Jalandhar, Punjab, India
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 9: Important Notes -->
+        <section class="animate-fadeInUp stagger-6">
+            <h2 class="text-2xl font-black text-aws-squid dark:text-white mb-6">9. Important Notes</h2>
+            
+            <div class="space-y-4">
+                <div class="bg-yellow-50 dark:bg-slate-800 rounded-lg border border-yellow-200 dark:border-yellow-900/30 p-4">
+                    <div class="flex items-start space-x-3">
+                        <span class="text-xl">⚡</span>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">
+                            Refund timelines are calculated from the event date, not the cancellation request date.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="bg-yellow-50 dark:bg-slate-800 rounded-lg border border-yellow-200 dark:border-yellow-900/30 p-4">
+                    <div class="flex items-start space-x-3">
+                        <span class="text-xl">⚡</span>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">
+                            All refund decisions are final and at the discretion of AWS Student Community Day organizers.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="bg-yellow-50 dark:bg-slate-800 rounded-lg border border-yellow-200 dark:border-yellow-900/30 p-4">
+                    <div class="flex items-start space-x-3">
+                        <span class="text-xl">⚡</span>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">
+                            This policy is subject to change. Please review before each registration.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer Acknowledgment -->
+    <div class="mt-12 p-6 bg-green-50 dark:bg-slate-800 rounded-xl border border-green-200 dark:border-slate-700 animate-fadeInUp stagger-6">
+        <div class="flex items-start space-x-3">
+            <span class="text-2xl">✓</span>
+            <div>
+                <p class="font-bold text-aws-squid dark:text-white mb-1">Thank You for Understanding</p>
+                <p class="text-sm text-gray-600 dark:text-gray-400">
+                    We strive to make our refund process as transparent and fair as possible. Your registration helps us create an amazing event experience for the entire community.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

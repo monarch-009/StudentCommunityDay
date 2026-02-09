@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AWS Student Community Day Jalandhar - Connect, Learn, Grow with AWS">
+    <title>AWS Student Community Day Jalandhar</title>
+    <link rel="shortcut icon" href="{{ url_for('static', filename='images/logo/aws.png') }}" type="image/x-icon">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'aws-orange': '#FF9900',
+                        'aws-squid': '#232F3E',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        
+        /* Glass Navigation */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        .dark .glass-nav {
+            background: rgba(15, 23, 42, 0.95);
+            border-bottom-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { text-shadow: 0 0 10px rgba(255, 153, 0, 0.6), 0 0 20px rgba(255, 153, 0, 0.4); }
+            50% { text-shadow: 0 0 15px rgba(255, 153, 0, 0.9), 0 0 30px rgba(255, 153, 0, 0.6), 0 0 45px rgba(255, 153, 0, 0.3); }
+        }
+        
+        /* Animation Classes */
+        .animate-fadeInUp { animation: fadeInUp 0.6s ease-out forwards; }
+        .animate-fadeInDown { animation: fadeInDown 0.6s ease-out forwards; }
+        .animate-slideInLeft { animation: slideInLeft 0.6s ease-out forwards; }
+        .animate-slideInRight { animation: slideInRight 0.6s ease-out forwards; }
+        .animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+        
+        /* Stagger animations */
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+        
+        /* Smooth transitions */
+        * { transition: color 300ms; }
+
+        /* Scroll Bar Change */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        ::webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: rgba(255, 153, 0, 0.5);
+            border-radius: 6px;
+            border: 3px solid transparent;
+            background-clip: content-box;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background-color: rgba(255, 153, 0, 0.7);
+        }
+    </style>
+    {% block extra_styles %}{% endblock %}
+</head>
+<body class="bg-white dark:bg-slate-950 text-aws-squid dark:text-gray-100">
+    <div class="hidden\"></div>
+    
+    <!-- Navigation -->
+    <nav class="fixed w-full top-0 z-50 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center space-x-4 group">
+                    <img src="{{ url_for('static', filename='images/logo/aws_rev.png') }}" alt="AWS SCD Logo" class="w-15 h-10 transform group-hover:scale-110 transition-transform duration-300">
+                    <div>
+                        <div class="text-2xl font-black tracking-tight">
+                            <span class="text-aws-orange ml-1">SCD</span>
+                            <span class="text-aws-squid dark:text-white ml-1" id="year"></span>
+                        </div>
+                        <div class="text-xs text-gray-600 dark:text-gray-400 font-medium tracking-wider">JALANDHAR • LPU</div>
+                    </div>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-1">
+                    <a href="/" class="px-4 py-2 text-aws-squid dark:text-gray-300 hover:text-aws-orange dark:hover:text-aws-orange hover:bg-orange-50 dark:hover:bg-slate-800 rounded-lg transition-all duration-300 font-medium">Home</a>
+                    <a href="/#about" class="px-4 py-2 text-aws-squid dark:text-gray-300 hover:text-aws-orange dark:hover:text-aws-orange hover:bg-orange-50 dark:hover:bg-slate-800 rounded-lg transition-all duration-300 font-medium">About</a>
+                    <a href="/#events" class="px-4 py-2 text-aws-squid dark:text-gray-300 hover:text-aws-orange dark:hover:text-aws-orange hover:bg-orange-50 dark:hover:bg-slate-800 rounded-lg transition-all duration-300 font-medium">Events</a>
+                    <a href="/gallery" class="px-4 py-2 text-aws-squid dark:text-gray-300 hover:text-aws-orange dark:hover:text-aws-orange hover:bg-orange-50 dark:hover:bg-slate-800 rounded-lg transition-all duration-300 font-medium">Gallery</a>
+                </div>
+                
+                <!-- Auth Buttons -->
+                <div class="hidden lg:flex items-center space-x-3">
+                    <!-- Dark Mode Toggle -->
+                    <button onclick="toggleDarkMode()" class="p-2.5 rounded-lg bg-gray-100 dark:bg-slate-800 hover:bg-gray-200 dark:hover:bg-slate-700 transition-all duration-300 text-lg">
+                        <span id="theme-icon">🌙</span>
+                    </button>
+                    
+                    {% if current_user.is_authenticated %}
+                        <div class="flex items-center space-x-3 pl-3 border-l border-gray-200 dark:border-gray-800">
+                            <a href="{{ url_for('dashboard.index') }}" class="px-6 py-2.5 bg-aws-orange hover:bg-orange-600 text-white rounded-lg font-bold transition-all duration-300 shadow-md hover:shadow-lg">
+                                Dashboard
+                            </a>
+                            <a href="{{ url_for('auth.logout') }}" class="px-6 py-2.5 bg-white dark:bg-slate-800 border border-gray-200 dark:border-gray-700 text-aws-squid dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-slate-700 rounded-lg font-bold transition-all duration-300">
+                                Logout
+                            </a>
+                        </div>
+                    {% else %}
+                        <a href="{{ url_for('auth.login') }}" class="px-6 py-2.5 bg-white dark:bg-slate-800 border border-gray-200 dark:border-gray-700 text-aws-squid dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-slate-700 rounded-lg font-bold transition-all duration-300">
+                            Login
+                        </a>
+                        <a href="{{ url_for('auth.register') }}" class="px-8 py-3 bg-aws-orange hover:bg-orange-600 text-white rounded-lg font-bold transition-all duration-300 shadow-md hover:shadow-lg">
+                            Register Now
+                        </a>
+                    {% endif %}
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()" class="lg:hidden text-aws-squid dark:text-white p-2 hover:bg-gray-100 dark:hover:bg-slate-700 rounded-lg transition-all">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden lg:hidden pb-6 space-y-2">
+                <a href="/" class="block px-4 py-3 text-aws-squid dark:text-gray-300 hover:bg-orange-50 dark:hover:bg-slate-800 rounded-lg font-medium transition-all">Home</a>
+                <a href="/#about" class="block px-4 py-3 text-aws-squid dark:text-gray-300 hover:bg-orange-50 dark:hover:bg-slate-800 rounded-lg font-medium transition-all">About</a>
+                <a href="/#events" class="block px-4 py-3 text-aws-squid dark:text-gray-300 hover:bg-orange-50 dark:hover:bg-slate-800 rounded-lg font-medium transition-all">Events</a>
+                <a href="/gallery" class="block px-4 py-3 text-aws-squid dark:text-gray-300 hover:bg-orange-50 dark:hover:bg-slate-800 rounded-lg font-medium transition-all">Gallery</a>
+                
+                <!-- Mobile Theme Toggle -->
+                <button onclick="toggleDarkMode()" class="w-full px-4 py-3 bg-gray-100 dark:bg-slate-800 hover:bg-gray-200 dark:hover:bg-slate-700 rounded-lg font-medium transition-all flex items-center justify-center space-x-2">
+                    <span>Toggle Theme</span>
+                    <span id="theme-icon-mobile">🌙</span>
+                </button>
+                
+                {% if current_user.is_authenticated %}
+                    <div class="border-t border-gray-200 dark:border-slate-700 pt-4 mt-4 space-y-2">
+                        <div class="px-4 py-3 bg-orange-50 dark:bg-slate-800 rounded-lg text-aws-orange font-bold">{{ current_user.full_name }}</div>
+                        <a href="{{ url_for('dashboard.index') }}" class="block px-4 py-3 bg-aws-orange text-white rounded-lg font-bold text-center">Dashboard</a>
+                        <a href="{{ url_for('auth.logout') }}" class="block px-4 py-3 bg-gray-100 dark:bg-slate-800 text-aws-squid dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-slate-700 rounded-lg font-bold text-center">Logout</a>
+                    </div>
+                {% else %}
+                    <div class="border-t border-gray-200 dark:border-slate-700 pt-4 mt-4 space-y-2">
+                        <a href="{{ url_for('auth.login') }}" class="block px-4 py-3 bg-gray-100 dark:bg-slate-800 text-aws-squid dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-slate-700 rounded-lg font-bold text-center">Login</a>
+                        <a href="{{ url_for('auth.register') }}" class="block px-4 py-3 bg-aws-orange text-white rounded-lg font-bold text-center hover:bg-orange-600">Register Now</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="fixed top-24 right-4 z-50 space-y-3 max-w-md">
+                {% for category, message in messages %}
+                    <div class="alert p-4 {% if category == 'success' %}bg-emerald-500/20 border-emerald-500 text-emerald-100{% elif category == 'error' %}bg-red-500/20 border-red-500 text-red-100{% else %}bg-amber-500/20 border-amber-500 text-amber-100{% endif %} animate-in slide-in-from-right duration-300">
+                        <div class="flex items-center space-x-3">
+                            <div class="text-2xl">
+                                {% if category == 'success' %}✓{% elif category == 'error' %}✕{% else %}⚠{% endif %}
+                            </div>
+                            <div class="font-medium">{{ message }}</div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- Main Content -->
+    <main class="relative z-10 pt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 mt-32 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <!-- Brand -->
+                <div class="md:col-span-2">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <img src="{{ url_for('static', filename='images/logo/aws_rev.png') }}" alt="AWS SCD Logo" class="w-16 h-10">
+                        <div>
+                            <div class="text-2xl font-black">
+                                <span class="text-aws-orange ml-1">SCD
+                                    <span id="current-year"></span>
+                                </span>
+                            </div>
+                            <div class="text-sm text-gray-600 dark:text-gray-400 font-medium">Premier student developer conference</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400 leading-relaxed max-w-md">
+                        Official AWS Student Community Day organized by AWS Cloud Club at Lovely Professional University, Jalandhar. Join us for Cloud, AI & Innovation.
+                    </p>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-aws-squid dark:text-white font-bold text-lg mb-4">Quick Links</h3>
+                    <div class="space-y-3">
+                        <a href="{{ url_for('index') }}" class="block text-gray-600 dark:text-gray-400 hover:text-aws-orange dark:hover:text-aws-orange transition-colors">Home</a>
+                        <a href="/#about" class="block text-gray-600 dark:text-gray-400 hover:text-aws-orange dark:hover:text-aws-orange transition-colors">About</a>
+                        <a href="/#events" class="block text-gray-600 dark:text-gray-400 hover:text-aws-orange dark:hover:text-aws-orange transition-colors">Events</a>
+                        <a href="/#gallery" class="block text-gray-600 dark:text-gray-400 hover:text-aws-orange dark:hover:text-aws-orange transition-colors">Gallery</a>
+                    </div>
+                </div>
+                
+                <!-- Legal -->
+                <div>
+                    <h3 class="text-aws-squid dark:text-white font-bold text-lg mb-4">Legal</h3>
+                    <div class="space-y-3">
+                        <a href="{{ url_for('privacy') }}" class="block text-gray-600 dark:text-gray-400 hover:text-aws-orange dark:hover:text-aws-orange transition-colors">Privacy Policy</a>
+                        <a href="{{ url_for('terms') }}" class="block text-gray-600 dark:text-gray-400 hover:text-aws-orange dark:hover:text-aws-orange transition-colors">Terms of Service</a>
+                        <a href="{{ url_for('refund_cancellation') }}" class="block text-gray-600 dark:text-gray-400 hover:text-aws-orange dark:hover:text-aws-orange transition-colors">Refund & Cancellation</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bottom Bar -->
+            <div class="border-t border-gray-200 dark:border-slate-700 pt-8 flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+                <div class="text-gray-600 dark:text-gray-400 text-sm">
+                    © <span id="footer-year"></span> AWS Student Community Day Jalandhar. All rights reserved.
+                </div>
+                <div class="text-gray-600 dark:text-gray-400 text-sm">
+                    Organized by <span class="text-aws-orange font-semibold">AWS Cloud Club at 
+                        <a href="https://lpu.in/" target="_blank" class="hover:underline">LPU</a>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Set year
+        const year = new Date().getFullYear();
+        document.getElementById('year').textContent = year;
+        document.getElementById('footer-year').textContent = year;
+        document.getElementById('current-year').textContent = year;
+        
+        // Dark Mode Toggle
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            html.classList.toggle('dark');
+            localStorage.setItem('darkMode', html.classList.contains('dark'));
+            updateThemeIcon();
+        }
+        
+        // Update theme icon
+        function updateThemeIcon() {
+            const isDark = document.documentElement.classList.contains('dark');
+            const icon = isDark ? '☀️' : '🌙';
+            const themeIcon = document.getElementById('theme-icon');
+            const mobileIcon = document.getElementById('theme-icon-mobile');
+            if (themeIcon) themeIcon.textContent = icon;
+            if (mobileIcon) mobileIcon.textContent = icon;
+        }
+        
+        // Initialize dark mode from localStorage
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.documentElement.classList.add('dark');
+        }
+        updateThemeIcon();
+        
+        // Mobile menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+        
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

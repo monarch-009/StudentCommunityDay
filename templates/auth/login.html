@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}Login - AWS Student Community Day{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div class="w-full max-w-md animate-fadeInUp">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center h-16 w-16 rounded-full bg-orange-100 dark:bg-slate-800 mb-4">
+                <svg class="h-8 w-8 text-aws-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                </svg>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-black text-aws-squid dark:text-white">Welcome Back</h2>
+            <p class="text-gray-600 dark:text-gray-400 mt-2">Sign in to your AWS SCD account</p>
+        </div>
+
+        <!-- Login Form -->
+        <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-lg border border-gray-200 dark:border-slate-700 p-8">
+            <form method="POST" class="space-y-6">
+                <!-- Email Field -->
+                <div class="animate-fadeInUp stagger-1">
+                    <label for="email" class="block text-sm font-bold text-aws-squid dark:text-gray-300 mb-2">
+                        Email Address
+                    </label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        required
+                        class="w-full px-4 py-2.5 border border-gray-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 text-aws-squid dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-aws-orange focus:border-transparent transition-all duration-300"
+                        placeholder="your@email.com"
+                    >
+                </div>
+
+                <!-- Password Field -->
+                <div class="animate-fadeInUp stagger-2">
+                    <label for="password" class="block text-sm font-bold text-aws-squid dark:text-gray-300 mb-2">
+                        Password
+                    </label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        required
+                        class="w-full px-4 py-2.5 border border-gray-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-700 text-aws-squid dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-aws-orange focus:border-transparent transition-all duration-300"
+                        placeholder="••••••••"
+                    >
+                </div>
+
+                <!-- Remember Me & Forgot Password -->
+                <div class="flex items-center justify-between animate-fadeInUp stagger-3">
+                    <label class="flex items-center space-x-2 cursor-pointer">
+                        <input type="checkbox" name="remember" class="w-4 h-4 rounded border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-aws-orange focus:ring-aws-orange">
+                        <span class="text-sm text-gray-600 dark:text-gray-400">Remember me</span>
+                    </label>
+                    <a href="/password/reset" class="text-sm font-medium text-aws-orange hover:text-orange-600 transition-colors">
+                        Forgot password?
+                    </a>
+                </div>
+
+                <!-- Login Button -->
+                <button
+                    type="submit"
+                    class="w-full py-2.5 bg-aws-orange hover:bg-orange-600 text-white font-bold rounded-lg transition-all duration-300 shadow-md hover:shadow-lg transform hover:scale-105 active:scale-95 animate-fadeInUp stagger-4"
+                >
+                    Sign In
+                </button>
+            </form>
+
+            <!-- Divider -->
+            <div class="relative my-8">
+                <div class="absolute inset-0 flex items-center">
+                    <div class="w-full border-t border-gray-300 dark:border-slate-600"></div>
+                </div>
+                <div class="relative flex justify-center text-sm">
+                    <span class="px-2 bg-white dark:bg-slate-800 text-gray-600 dark:text-gray-400">Don't have an account?</span>
+                </div>
+            </div>
+
+            <!-- Register Link -->
+            <a
+                href="{{ url_for('auth.register') }}"
+                class="w-full block py-2.5 border-2 border-aws-orange text-aws-orange hover:bg-orange-50 dark:hover:bg-slate-700 font-bold rounded-lg transition-all duration-300 text-center animate-fadeInUp stagger-5"
+            >
+                Create Account
+            </a>
+        </div>
+
+        <!-- Security Info -->
+        <div class="mt-8 p-4 bg-blue-50 dark:bg-slate-800 rounded-lg border border-blue-200 dark:border-slate-700 animate-fadeInUp stagger-3">
+            <div class="flex space-x-3">
+                <svg class="h-5 w-5 text-blue-500 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M18 5v8a2 2 0 01-2 2h-5l-5 4v-4H4a2 2 0 01-2-2V5a2 2 0 012-2h12a2 2 0 012 2zm-11-1a1 1 0 11-2 0 1 1 0 012 0z" clip-rule="evenodd"></path>
+                </svg>
+                <div class="text-sm">
+                    <p class="font-semibold text-gray-900 dark:text-white">Demo Credentials</p>
+                    <p class="text-gray-600 dark:text-gray-400">Use any valid email to test the system</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Form submission tracking
+    document.querySelector('form').addEventListener('submit', function() {
+        const button = this.querySelector('button[type="submit"]');
+        button.disabled = true;
+        button.textContent = 'Signing in...';
+    });
+</script>
+{% endblock %}

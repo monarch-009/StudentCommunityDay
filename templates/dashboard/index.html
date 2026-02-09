@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - AWS Student Community Day{% endblock %}
+
+{% block content %}
+{% set tickets_live = flags.tickets_live if flags else False %}
+{% set announcements_live = flags.announcements_live if flags else False %}
+{% set show_disclaimer = flags.show_disclaimer if flags else True %}
+{% set dashboard_notice = flags.dashboard_notice if flags else "Your account is created. This is a ticketed event—please purchase a ticket to secure entry." %}
+{% set ticket_cta_label = flags.ticket_cta_label if flags else "Buy Ticket" %}
+{% set ticket_cta_url = "/tickets" %}
+{% set pricing_url = "/tickets" %}
+<!-- Welcome + CTA -->
+<section class="mb-10">
+    <div class="animate-fadeInUp">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
+            <div>
+                <h1 class="text-4xl md:text-5xl font-black text-aws-squid dark:text-white mb-2">
+                    Welcome, <span class="text-aws-orange">{{ current_user.first_name }}!</span>
+                </h1>
+                <p class="text-lg text-gray-600 dark:text-gray-400">{{ dashboard_notice }}</p>
+            </div>
+            <div class="mt-4 md:mt-0 text-right space-y-2">
+                <div>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Member ID</p>
+                    <p class="text-xl font-bold text-aws-orange">{{ current_user.registration }}</p>
+                </div>
+                {% if current_user.access >= 2 %}
+                <a href="{{ url_for('admin.manage_hub') }}" class="inline-flex items-center px-4 py-2 bg-aws-orange hover:bg-orange-600 text-white rounded-lg font-bold text-sm transition-all duration-300 shadow">
+                    Admin Manage Hub
+                </a>
+                {% endif %}
+            </div>
+        </div>
+        {% if show_disclaimer %}
+        <div class="bg-blue-50 dark:bg-slate-800 rounded-xl border border-blue-200 dark:border-slate-700 p-6 animate-fadeInUp stagger-3">
+            <div class="flex items-start space-x-4">
+                <div class="text-2xl">ℹ️</div>
+                <div>
+                    <h4 class="font-bold text-aws-squid dark:text-white mb-1">Important</h4>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">
+                        {{ dashboard_notice }}
+                    </p>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-10">
+            <div class="bg-white dark:bg-slate-800 rounded-xl p-6 border border-gray-200 dark:border-slate-700 animate-fadeInUp stagger-1">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-sm font-bold text-aws-squid dark:text-white">Status</span>
+                    <span class="px-2 py-1 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 rounded-full text-xs font-bold">Account Ready</span>
+                </div>
+                <p class="text-gray-600 dark:text-gray-400 text-sm">You're registered for AWS SCD.</p>
+            </div>
+
+            <div class="bg-white dark:bg-slate-800 rounded-xl p-6 border border-gray-200 dark:border-slate-700 animate-fadeInUp stagger-2">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-sm font-bold text-aws-squid dark:text-white">Tickets</span>
+                    {% if tickets_live %}
+                    <span class="text-xs text-emerald-600 dark:text-emerald-400">Live</span>
+                    {% else %}
+                    <span class="text-xs text-gray-500 dark:text-gray-400">Not live</span>
+                    {% endif %}
+                </div>
+                <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">
+                    {% if tickets_live %}
+                        Tickets are available—complete your purchase to confirm attendance.
+                    {% else %}
+                        Tickets are not live yet. Check back soon.
+                    {% endif %}
+                </p>
+                <div class="flex flex-wrap gap-3">
+                    <a href="{{ ticket_cta_url }}" class="px-4 py-2 bg-aws-orange hover:bg-orange-600 text-white rounded-lg font-bold transition-all duration-300 {% if not tickets_live %}pointer-events-none opacity-50{% endif %}">{{ ticket_cta_label }}</a>
+                    <a href="{{ pricing_url }}" class="px-4 py-2 border border-gray-300 dark:border-slate-600 text-aws-squid dark:text-gray-200 rounded-lg font-bold transition-all duration-300 hover:border-aws-orange {% if not tickets_live %}pointer-events-none opacity-50{% endif %}">View Pricing</a>
+                </div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-800 rounded-xl p-6 border border-gray-200 dark:border-slate-700 animate-fadeInUp stagger-3">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-sm font-bold text-aws-squid dark:text-white">Announcements</span>
+                    {% if announcements_live %}
+                    <span class="text-xs text-emerald-600 dark:text-emerald-400">Live</span>
+                    {% else %}
+                    <span class="text-xs text-gray-500 dark:text-gray-400">No updates yet</span>
+                    {% endif %}
+                </div>
+                <p class="text-gray-600 dark:text-gray-400 text-sm">
+                    {% if announcements_live %}
+                        Stay tuned for new event updates and speaker news.
+                    {% else %}
+                        Announcements will appear here once published.
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Profile & Account Info -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+    <!-- Profile Card -->
+    <div class="lg:col-span-2 bg-white dark:bg-slate-800 rounded-xl border border-gray-200 dark:border-slate-700 p-8 animate-fadeInUp stagger-1">
+        <div class="flex items-start justify-between mb-6">
+            <div>
+                <h3 class="text-2xl font-bold text-aws-squid dark:text-white mb-2">Profile Information</h3>
+                <p class="text-gray-600 dark:text-gray-400">Manage your account details</p>
+            </div>
+            <a href="{{ url_for('dashboard.index') }}" class="px-4 py-2 bg-aws-orange hover:bg-orange-600 text-white rounded-lg font-bold transition-all duration-300">
+                Edit Profile
+            </a>
+        </div>
+
+        <div class="space-y-4">
+            <div class="flex justify-between items-center pb-4 border-b border-gray-200 dark:border-slate-700">
+                <span class="text-gray-600 dark:text-gray-400">Name</span>
+                <span class="font-bold text-aws-squid dark:text-white">{{ current_user.first_name }} {{ current_user.last_name }}</span>
+            </div>
+            <div class="flex justify-between items-center pb-4 border-b border-gray-200 dark:border-slate-700">
+                <span class="text-gray-600 dark:text-gray-400">Email</span>
+                <span class="font-bold text-aws-squid dark:text-white">{{ current_user.email }}</span>
+            </div>
+            <div class="flex justify-between items-center pb-4 border-b border-gray-200 dark:border-slate-700">
+                <span class="text-gray-600 dark:text-gray-400">Phone</span>
+                <span class="font-bold text-aws-squid dark:text-white">{{ current_user.number }}</span>
+            </div>
+            <div class="flex justify-between items-center pb-4 border-b border-gray-200 dark:border-slate-700">
+                <span class="text-gray-600 dark:text-gray-400">Company</span>
+                <span class="font-bold text-aws-squid dark:text-white">{{ current_user.company }}</span>
+            </div>
+            <div class="flex justify-between items-center">
+                <span class="text-gray-600 dark:text-gray-400">Role</span>
+                <span class="px-3 py-1 bg-orange-100 dark:bg-slate-700 text-aws-orange dark:text-orange-400 rounded-full text-sm font-bold capitalize">{{ current_user.role }}</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="bg-gradient-to-br from-aws-squid to-blue-900 dark:from-slate-800 dark:to-slate-900 rounded-xl border border-aws-squid/50 dark:border-slate-700 p-8 text-white animate-fadeInUp stagger-2">
+        <h3 class="text-2xl font-bold mb-6">Next Steps</h3>
+        <div class="space-y-3">
+            <a href="{{ ticket_cta_url }}" class="w-full block px-4 py-3 bg-white/10 hover:bg-white/20 rounded-lg font-bold transition-all duration-300 text-center {% if not tickets_live %}pointer-events-none opacity-50{% endif %}">
+                🎫 {{ ticket_cta_label }}
+            </a>
+            <a href="#" class="w-full block px-4 py-3 bg-white/10 hover:bg-white/20 rounded-lg font-bold transition-all duration-300 text-center">
+                📧 Check Event Updates (soon)
+            </a>
+            <a href="/password/reset" class="w-full block px-4 py-3 bg-white/10 hover:bg-white/20 rounded-lg font-bold transition-all duration-300 text-center">
+                🔐 Change Password
+            </a>
+            <a href="{{ url_for('auth.logout') }}" class="w-full block px-4 py-3 bg-red-500/20 hover:bg-red-500/30 rounded-lg font-bold transition-all duration-300 text-center">
+                🚪 Sign Out
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

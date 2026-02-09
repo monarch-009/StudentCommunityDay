@@ -1,0 +1,9 @@
+flask
+python-dotenv
+pymongo
+flask_login
+markdown
+pytz
+bcrypt
+google-api-python-client
+google-auth

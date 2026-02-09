@@ -1,0 +1,312 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="min-h-screen">
+    <!-- Header Section -->
+    <div class="mb-12">
+        <div class="inline-block mb-4">
+            <span class="px-4 py-2 bg-aws-orange/20 dark:bg-aws-orange/10 text-aws-orange rounded-full text-sm font-semibold uppercase tracking-wide">
+                📸 Gallery
+            </span>
+        </div>
+        <h1 class="text-4xl md:text-5xl font-black mb-4 text-aws-squid dark:text-white">
+            SCD Moments
+        </h1>
+        <p class="text-lg text-gray-600 dark:text-gray-400 max-w-3xl">
+            Capture the essence of AWS Student Community Day. Relive the events, networking, and learning moments.
+        </p>
+    </div>
+
+    {% if posts %}
+        <!-- Gallery Container -->
+        <div id="gallery-container" class="mb-12">
+            <!-- Images Grid -->
+            <div id="images-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                <!-- Images will be rendered here by JavaScript -->
+            </div>
+
+            <!-- Pagination Controls -->
+            <div class="flex items-center justify-center gap-4 pt-8 border-t border-gray-200 dark:border-slate-700">
+                <button id="prev-btn" onclick="previousPage()" class="px-6 py-2.5 bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-600 text-aws-squid dark:text-gray-300 rounded-lg font-semibold hover:bg-gray-50 dark:hover:bg-slate-700 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed">
+                    ← Previous
+                </button>
+
+                <div class="flex items-center gap-2" id="page-numbers">
+                    <!-- Page numbers will be rendered here -->
+                </div>
+
+                <button id="next-btn" onclick="nextPage()" class="px-6 py-2.5 bg-aws-orange hover:bg-orange-600 text-white rounded-lg font-semibold transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed">
+                    Next →
+                </button>
+            </div>
+
+            <!-- Page Info -->
+            <div class="text-center mt-6 text-gray-600 dark:text-gray-400">
+                <p>Showing <span id="showing-count">0</span> of <span id="total-count">0</span> images</p>
+            </div>
+        </div>
+    {% else %}
+        <!-- Empty State -->
+        <div class="text-center py-20">
+            <div class="text-6xl mb-4">📸</div>
+            <h2 class="text-2xl font-bold text-aws-squid dark:text-white mb-2">No images yet</h2>
+            <p class="text-gray-600 dark:text-gray-400">Check back soon for gallery updates from our events!</p>
+        </div>
+    {% endif %}
+</div>
+
+<!-- Image Modal -->
+<div id="imageModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="relative max-w-5xl w-full max-h-[90vh] flex flex-col">
+        <!-- Close Button -->
+        <button onclick="closeModal()" class="absolute -top-12 right-0 text-white hover:text-gray-300 transition-colors p-2 md:top-2 md:-right-12">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+
+        <!-- Image Container -->
+        <div class="flex-1 flex items-center justify-center overflow-hidden rounded-lg">
+            <img id="modalImage" src="" alt="Gallery image" class="max-w-full max-h-full object-contain">
+        </div>
+
+        <!-- Navigation Arrows -->
+        <button onclick="previousImage()" class="absolute left-4 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/40 text-white rounded-full p-3 transition-all duration-300 hidden md:flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+            </svg>
+        </button>
+
+        <button onclick="nextImage()" class="absolute right-4 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/40 text-white rounded-full p-3 transition-all duration-300 hidden md:flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+            </svg>
+        </button>
+
+        <!-- Image Counter -->
+        <div class="mt-4 text-center text-white text-sm">
+            <span id="modal-counter">1 / 1</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Gallery Data
+    const posts = {{ posts | tojson }};
+    const IMAGES_PER_PAGE = 9;
+    let currentPage = 1;
+    let currentModalImageIndex = 0;
+
+    // Get total pages
+    function getTotalPages() {
+        return Math.ceil(posts.length / IMAGES_PER_PAGE);
+    }
+
+    // Get images for current page
+    function getCurrentPageImages() {
+        const startIndex = (currentPage - 1) * IMAGES_PER_PAGE;
+        const endIndex = startIndex + IMAGES_PER_PAGE;
+        return posts.slice(startIndex, endIndex);
+    }
+
+    // Render gallery grid
+    function renderGallery() {
+        const grid = document.getElementById('images-grid');
+        grid.innerHTML = '';
+
+        const images = getCurrentPageImages();
+        images.forEach((post, index) => {
+            const imageCard = document.createElement('div');
+            imageCard.className = 'group relative overflow-hidden rounded-lg shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer h-64 animate-fadeInUp';
+            imageCard.innerHTML = `
+                <img src="${post.image_url}" alt="Gallery image" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-all duration-300 flex items-center justify-center">
+                    <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform scale-75 group-hover:scale-100">
+                        <button onclick="openModal(${(currentPage - 1) * IMAGES_PER_PAGE + index})" class="bg-aws-orange hover:bg-orange-600 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300">
+                            View
+                        </button>
+                    </div>
+                </div>
+            `;
+            grid.appendChild(imageCard);
+        });
+
+        updatePagination();
+        updateImageCounter();
+    }
+
+    // Update pagination controls
+    function updatePagination() {
+        const totalPages = getTotalPages();
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const pageNumbers = document.getElementById('page-numbers');
+
+        // Update button states
+        prevBtn.disabled = currentPage === 1;
+        nextBtn.disabled = currentPage === totalPages;
+
+        // Generate page numbers
+        pageNumbers.innerHTML = '';
+        const maxVisiblePages = 5;
+        let startPage = Math.max(1, currentPage - Math.floor(maxVisiblePages / 2));
+        let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
+
+        if (endPage - startPage < maxVisiblePages - 1) {
+            startPage = Math.max(1, endPage - maxVisiblePages + 1);
+        }
+
+        // Show first page if not visible
+        if (startPage > 1) {
+            const firstPage = createPageButton(1);
+            pageNumbers.appendChild(firstPage);
+
+            if (startPage > 2) {
+                const dots = document.createElement('span');
+                dots.className = 'text-gray-600 dark:text-gray-400 px-2';
+                dots.textContent = '...';
+                pageNumbers.appendChild(dots);
+            }
+        }
+
+        // Show visible page numbers
+        for (let i = startPage; i <= endPage; i++) {
+            const pageBtn = createPageButton(i);
+            pageNumbers.appendChild(pageBtn);
+        }
+
+        // Show last page if not visible
+        if (endPage < totalPages) {
+            if (endPage < totalPages - 1) {
+                const dots = document.createElement('span');
+                dots.className = 'text-gray-600 dark:text-gray-400 px-2';
+                dots.textContent = '...';
+                pageNumbers.appendChild(dots);
+            }
+
+            const lastPage = createPageButton(totalPages);
+            pageNumbers.appendChild(lastPage);
+        }
+    }
+
+    // Create page button
+    function createPageButton(pageNum) {
+        const btn = document.createElement('button');
+        btn.className = `px-3 py-2 rounded-lg font-semibold transition-all duration-300 ${
+            currentPage === pageNum
+                ? 'bg-aws-orange text-white'
+                : 'bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-600 text-aws-squid dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-slate-700'
+        }`;
+        btn.textContent = pageNum;
+        btn.onclick = () => goToPage(pageNum);
+        return btn;
+    }
+
+    // Update image counter
+    function updateImageCounter() {
+        const startIndex = (currentPage - 1) * IMAGES_PER_PAGE + 1;
+        const endIndex = Math.min(currentPage * IMAGES_PER_PAGE, posts.length);
+        document.getElementById('showing-count').textContent = endIndex - startIndex + 1;
+        document.getElementById('total-count').textContent = posts.length;
+    }
+
+    // Navigation functions
+    function previousPage() {
+        if (currentPage > 1) {
+            currentPage--;
+            renderGallery();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    }
+
+    function nextPage() {
+        const totalPages = getTotalPages();
+        if (currentPage < totalPages) {
+            currentPage++;
+            renderGallery();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    }
+
+    function goToPage(pageNum) {
+        currentPage = pageNum;
+        renderGallery();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Modal functions
+    function openModal(imageIndex) {
+        currentModalImageIndex = imageIndex;
+        const post = posts[imageIndex];
+        document.getElementById('modalImage').src = post.image_url;
+        document.getElementById('imageModal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        updateModalCounter();
+    }
+
+    function closeModal() {
+        document.getElementById('imageModal').classList.add('hidden');
+        document.body.style.overflow = 'auto';
+    }
+
+    function previousImage() {
+        if (currentModalImageIndex > 0) {
+            openModal(currentModalImageIndex - 1);
+        }
+    }
+
+    function nextImage() {
+        if (currentModalImageIndex < posts.length - 1) {
+            openModal(currentModalImageIndex + 1);
+        }
+    }
+
+    function updateModalCounter() {
+        document.getElementById('modal-counter').textContent = `${currentModalImageIndex + 1} / ${posts.length}`;
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+        if (document.getElementById('imageModal').classList.contains('hidden')) return;
+
+        if (e.key === 'ArrowLeft') previousImage();
+        if (e.key === 'ArrowRight') nextImage();
+        if (e.key === 'Escape') closeModal();
+    });
+
+    // Close modal on background click
+    document.getElementById('imageModal').addEventListener('click', (e) => {
+        if (e.target.id === 'imageModal') closeModal();
+    });
+
+    // Initialize gallery on page load
+    document.addEventListener('DOMContentLoaded', renderGallery);
+</script>
+
+<style>
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .animate-fadeInUp {
+        animation: fadeInUp 0.5s ease-out forwards;
+    }
+
+    .animate-fadeInUp:nth-child(1) { animation-delay: 0s; }
+    .animate-fadeInUp:nth-child(2) { animation-delay: 0.05s; }
+    .animate-fadeInUp:nth-child(3) { animation-delay: 0.1s; }
+    .animate-fadeInUp:nth-child(4) { animation-delay: 0.15s; }
+    .animate-fadeInUp:nth-child(5) { animation-delay: 0.2s; }
+    .animate-fadeInUp:nth-child(6) { animation-delay: 0.25s; }
+    .animate-fadeInUp:nth-child(7) { animation-delay: 0.3s; }
+    .animate-fadeInUp:nth-child(8) { animation-delay: 0.35s; }
+    .animate-fadeInUp:nth-child(9) { animation-delay: 0.4s; }
+</style>
+{% endblock %}
